@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afro Raiponce by Glory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fffaf6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #8e2de2, #ff6a00);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        header.scrolled {
+            padding: 15px 50px;
+            background: #6a11cb;
+        }
+
+        header h1 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            background: white;
+            left: 0;
+            bottom: -5px;
+            transition: 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            height: 100vh;
+           background: url('images/gloria.jpeg') center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 80px;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            background-color: rgba(0,0,0,0.5);
+            padding: 25px;
+            border-radius: 15px;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .section {
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .section h3 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #8e2de2;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: 0.4s;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #ff6a00;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #8e2de2;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #ff6a00;
+        }
+
+        .about {
+            background-color: #f3e8ff;
+            border-radius: 20px;
+        }
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        .cart-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #8e2de2;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 30px;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 28px;
+            }
+
+            header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header id="header">
+    <h1>Afro  Raiponce by Glory</h1>
+    <nav>
+        <a href="#">Accueil</a>
+        <a href="#produits">Produits</a>
+        <a href="#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2 id="hero-title">Révélez la puissance naturelle de vos cheveux afro</h2>
+</section>
+
+<section id="produits" class="section">
+    <h3>Nos Produits</h3>
+    <div class="products">
+
+    <div class="card">
+    <img src="images/gamme.jpeg" alt="Gamme complète">
+    <h4>Gamme Complète Raiponce</h4>
+    <p>Huile + Shampoing + Masque pour une routine capillaire complète et une croissance optimale des cheveux.</p>
+    <div class="price">8000F</div>
+    <div class="btn" onclick="addToCart('Gamme Complète Raiponce')" >Commander</div>
+
+</div>
+
+     <div class="card">
+     <img src="images/huile.jpeg" alt="Huile capillaire">
+     <h4>Huile Croissance Raiponce</h4>
+    <p>Stimule la pousse et nourrit intensément le cuir chevelu.</p>
+    <div class="price">3000F</div>
+    <div class="btn" onclick="addToCart('Huile Croissance Raiponce')">Commander</div>
+    </div>
+
+    <div class="card">
+    <img src="images/Masque.jpeg" alt="Masque capillaire">
+    <h4>Masque Nutrition Intense</h4>
+    <p>Hydratation profonde pour cheveux secs et cassants.</p>
+    <div class="price">3000F</div>
+    <div class="btn" onclick="addToCart('Masque Nutrition Intense')">Commander</div>
+    </div>
+
+    <div class="card">
+    <img src="images/Shampoing.jpeg" alt="Shampoing">
+    <h4>Shampoing Douceur Afro</h4>
+    <p>Nettoie en douceur tout en respectant la fibre capillaire.</p>
+    <div class="price">2500F</div>
+    <div class="btn" onclick="addToCart('Shampoing Douceur Afro')">Commander</div>
+    </div>
+    </div>
+</section>
+
+<section id="apropos" class="section about">
+    <h3>À propos</h3>
+    <p>
+        Afro  Raiponce by Glory est une marque dédiée à la beauté et à la santé des cheveux afro.
+        Nos produits sont formulés avec des ingrédients naturels pour favoriser la croissance,
+        l'hydratation et la protection de vos cheveux.
+    </p>
+</section>
+
+<section id="contact" class="section">
+    <h3>0190929245</h3>
+    <p>Email : afroraiponce@gmail.com</p>
+    <p>Instagram : @afro_raiponce</p>
+</section>
+
+<div class="cart-notification" id="cartNotification"></div>
+
+<footer>
+    © 2026 Afro  Raiponce by Glory - Tous droits réservés
+</footer>
+
+<script>
+    // Effet header au scroll
+    window.addEventListener("scroll", function() {
+        const header = document.getElementById("header");
+        header.classList.toggle("scrolled", window.scrollY > 50);
+    });
+
+    // Animation apparition hero
+    window.addEventListener("load", function() {
+        const heroTitle = document.getElementById("hero-title");
+        heroTitle.style.transition = "1s";
+        heroTitle.style.opacity = "1";
+        heroTitle.style.transform = "translateY(0)";
+    });
+
+    // Animation scroll produits
+    const cards = document.querySelectorAll(".card");
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                entry.target.style.transition = "0.8s";
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+            }
+        });
+    });
+
+    cards.forEach(card => observer.observe(card));
+
+    // Faux panier animation
+    function addToCart(productName) {
+        const notification = document.getElementById("cartNotification");
+        notification.innerText = productName + " ajouté au panier 🛒";
+        notification.style.display = "block";
+        notification.style.opacity = "1";
+
+        setTimeout(() => {
+            notification.style.display = "none";
+        }, 2500);
+    }
+</script>
+
+</body>
+</html>
